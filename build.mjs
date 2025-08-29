@@ -8,11 +8,12 @@ await build({
   entryPoints: ["src/index.ts"],
   bundle: true,
   outfile: "dist/index.js",
-  format: "cjs",
+  format: "esm",
   platform: "node",
   target: "node18",
   external: ["better-sqlite3", "sqlite-vec"], // Keep native modules external
   minify: false,
+  sourcemap: true,
 });
 
 // Build the CLI
@@ -25,6 +26,7 @@ await build({
   target: "node18",
   external: ["better-sqlite3", "sqlite-vec"], // Keep native modules external
   minify: false,
+  sourcemap: true,
   banner: {
     js: "#!/usr/bin/env node",
   },

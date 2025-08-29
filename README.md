@@ -7,7 +7,6 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![OpenAI](https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white)
-![Turbo](https://img.shields.io/badge/Turbo-5C17E5?logo=turbo&logoColor=white)
 
 
 A robust Model Context Protocol (MCP) tool for storing and searching memories with semantic search capabilities using SQLite and embeddings.
@@ -31,15 +30,7 @@ Jay Simons - https://yaa.bz
 
 ### Global Installation (Recommended)
 ```bash
-npm install -g mcpmem
-```
-
-### Use with npx (No Installation Required)
-```bash
-# No installation needed - run directly
-npx mcpmem init
-npx mcpmem test
-npx mcpmem start
+npm install -g mcpmem@latest
 ```
 
 ## Quick Start
@@ -102,11 +93,8 @@ mcpmem store "API endpoint returns 500 errors" -m '{"project":"web-app","severit
 
 ### 🔍 Searching Memories
 ```bash
-# Semantic search (default)
+# Semantic search 
 mcpmem search "database issues"
-
-# Text search (faster, exact matches)
-mcpmem search "API" --text
 
 # Custom limits and thresholds
 mcpmem search "bugs" --limit 5 --threshold 0.8
@@ -134,12 +122,21 @@ mcpmem delete abc123-def456-789
 
 # Force delete (no confirmation)
 mcpmem delete abc123-def456-789 --force
+
+# Clear all memories (with confirmation)
+mcpmem clear
+
+# Force clear all memories (no confirmation)
+mcpmem clear --force
 ```
 
 ### 📊 Database Info
 ```bash
 # Show database statistics
 mcpmem stats
+
+# Show database file location and details
+mcpmem ls_db
 ```
 
 ### 📚 Help
@@ -165,27 +162,11 @@ Add to your MCP configuration file:
 {
   "mcpServers": {
     "mcpmem": {
-      "command": "npx",
-      "args": ["mcpmem"],
+      "command": "mcpmem",
       "env": {
         "OPENAI_API_KEY": "your-openai-api-key-here",
         "OPENAI_MODEL": "text-embedding-3-small",
         "MCPMEM_DB_PATH": "/path/to/memories.db"
-      }
-    }
-  }
-}
-```
-
-#### With Local Installation
-```json
-{
-  "mcpServers": {
-    "mcpmem": {
-      "command": "node",
-      "args": ["/path/to/mcpmem/dist/cli.js"],
-      "env": {
-        "OPENAI_API_KEY": "your-openai-api-key-here"
       }
     }
   }
@@ -198,36 +179,14 @@ When running as an MCP server, the following tools are available:
 
 - **`store_memory`**: Store a new memory with optional metadata
 - **`search_memories`**: Search memories using semantic similarity  
-- **`search_memories_text`**: Search memories using text matching
 - **`get_memory`**: Retrieve a specific memory by ID
 - **`get_all_memories`**: Get all memories (most recent first)
 - **`update_memory`**: Update an existing memory
 - **`delete_memory`**: Delete a memory by ID
 - **`get_memory_stats`**: Get statistics about the memory database
-
-## Configuration
-
-### Environment Variables
-- `OPENAI_API_KEY` (required): Your OpenAI API key
-- `OPENAI_MODEL` (optional): Embedding model to use (default: `text-embedding-3-small`)
-- `OPENAI_BASE_URL` (optional): Custom OpenAI endpoint
-- `MCPMEM_DB_PATH` (optional): Path to SQLite database file
-
-### Configuration File
-Create `mcpmem.config.json`:
-```json
-{
-  "embedding": {
-    "provider": "openai",
-    "apiKey": "your-openai-api-key-here", 
-    "model": "text-embedding-3-small",
-    "baseURL": "https://api.openai.com/v1"
-  },
-  "database": {
-    "path": "./mcpmem.db"
-  }
-}
-```
+- **`get_version`**: Get the version of mcpmem
+- **`ls_db`**: Show database file location and details
+- **`clear_all_memories`**: Delete all memories from the database
 
 ## Examples
 
@@ -239,12 +198,13 @@ mcpmem store "Meeting notes: Discussed Q4 roadmap priorities" -m '{"type":"meeti
 
 # Search for memories
 mcpmem search "authentication issues"
-mcpmem search "meeting" --text --limit 3
+mcpmem search "meeting" --limit 3
 
 # Manage memories
 mcpmem list --limit 10
 mcpmem get memory-id-here
 mcpmem delete old-memory-id --force
+mcpmem clear --force
 ```
 
 ### MCP Usage Examples
@@ -281,9 +241,6 @@ pnpm install
 
 # Build the project
 pnpm build
-
-# Run with Turbo (faster with caching)
-pnpm turbo build
 
 # Type checking
 pnpm tc
@@ -360,4 +317,4 @@ MIT
 
 ---
 
-For more information and updates, visit the [GitHub repository](https://github.com/your-username/mcpmem).
+For more information and updates, visit the [GitHub repository](https://github.com/designly1/mcpmem).
