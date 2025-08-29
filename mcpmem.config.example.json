@@ -1,0 +1,10 @@
+{
+    "embedding": {
+        "provider": "openai",
+        "apiKey": "your-openai-api-key-here",
+        "model": "text-embedding-3-small"
+    },
+    "database": {
+        "path": "./mcpmem.db"
+    }
+}
